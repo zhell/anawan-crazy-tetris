@@ -86,17 +86,21 @@ export default class GameScene extends Phaser.Scene {
   }
 
   addCurrentTileToGrid() {
-    this.grid[this.currentTile.y][this.currentTile.x] = 1
+    for (const tile of SHAPES[this.currentShapeId]) {
+      const dx = this.currentTile.x + tile.x
+      const dy = this.currentTile.y + tile.y
+      this.grid[dy][dx] = 1
+    }
   }
 
   spawn() {
     this.currentTile = { x: 5, y: 10 }
     this.currentShapeId = 1
-    return this.isValidCell(this.currentTile.x, this.currentTile.y)
+    return this.isValidPosition(this.currentTile.x, this.currentTile.y)
   }
 
   tryMoveTo(dx: number, dy: number) {
-    if (this.isValidCell(this.currentTile.x + dx, this.currentTile.y + dy)) {
+    if (this.isValidPosition(this.currentTile.x + dx, this.currentTile.y + dy)) {
       this.currentTile.x += dx
       this.currentTile.y += dy
       return true
@@ -104,13 +108,16 @@ export default class GameScene extends Phaser.Scene {
     return false
   }
 
-  isValidCell(x: number, y: number) {
-    if (y >= GRID_HEIGHT) {
-      return false
-    }
-
-    if (this.grid[y][x] !== 0) {
-      return false
+  isValidPosition(x: number, y: number) {
+    for (const tile of SHAPES[this.currentShapeId]) {
+      const dx = tile.x + x
+      const dy = tile.y + y
+      if (dy >= GRID_HEIGHT) {
+        return false
+      }
+      if (this.grid[dy][dx] !== 0) {
+        return false
+      }
     }
 
     return true
