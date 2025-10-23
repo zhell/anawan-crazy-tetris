@@ -52,6 +52,11 @@ export default class GameScene extends Phaser.Scene {
     if (this.currentTile.y + 1 >= GRID_HEIGHT) {
       return false
     }
+
+    if (this.grid[this.currentTile.y + 1][this.currentTile.x] !== 0) {
+      return false
+    }
+
     this.currentTile.y += 1
     return true
   }
