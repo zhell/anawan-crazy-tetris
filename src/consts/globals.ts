@@ -1,1 +1,3 @@
-export const HERO_SPEED = 100
+export const GRID_WIDTH = 10
+export const GRID_HEIGHT = 20
+export const TILE_SIZE = 48
