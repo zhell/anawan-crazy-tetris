@@ -31,6 +31,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   drawTile() {
+    this.gfx.clear()
     this.gfx.fillStyle(0x007899)
     this.gfx.fillRect(this.currentTile.x * TILE_SIZE, this.currentTile.y * TILE_SIZE, TILE_SIZE, TILE_SIZE)
   }
