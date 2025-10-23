@@ -24,6 +24,7 @@ export default class GameScene extends Phaser.Scene {
   private currentShapeId!: number
   private dropTimer!: number
   private gameOver!: boolean
+  private gridOffsetX!: number
 
   constructor() {
     super({ key: SceneKey.Game })
@@ -33,6 +34,7 @@ export default class GameScene extends Phaser.Scene {
     this.gameOver = false
     this.gfx = this.add.graphics()
     this.dropTimer = 0
+    this.gridOffsetX = (this.scale.width - TILE_SIZE * GRID_WIDTH) / 2
 
     this.grid = Array.from({ length: GRID_HEIGHT }, () => Array.from({ length: GRID_WIDTH }, () => 0))
 
@@ -137,8 +139,13 @@ export default class GameScene extends Phaser.Scene {
 
   drawGrid() {
     this.gfx.clear()
-    this.gfx.fillStyle(0xff8426)
+    const { width, height } = this.scale
 
+    this.gfx.fillStyle(0x002859)
+    this.gfx.fillRect(0, 0, this.gridOffsetX, height)
+    this.gfx.fillRect(width - this.gridOffsetX, 0, this.gridOffsetX, height)
+
+    this.gfx.fillStyle(0xff8426)
     for (let y = 0; y < GRID_WIDTH; y++) {
       for (let x = 0; x < GRID_HEIGHT; x++) {
         if (this.grid[x][y] !== 0) {
@@ -158,6 +165,6 @@ export default class GameScene extends Phaser.Scene {
   }
 
   drawTileAt(x: number, y: number) {
-    this.gfx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+    this.gfx.fillRect(this.gridOffsetX + x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE)
   }
 }
