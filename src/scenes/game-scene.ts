@@ -23,6 +23,11 @@ export default class GameScene extends Phaser.Scene {
 
   update() {
     this.drawTile()
+    this.moveTileDown()
+  }
+
+  moveTileDown() {
+    this.currentTile.y += 1
   }
 
   drawTile() {
