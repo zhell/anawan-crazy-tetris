@@ -45,9 +45,9 @@ export default class GameScene extends Phaser.Scene {
           this.end()
         }
       }
-
-      this.drawGrid()
     }
+
+    this.drawGrid()
   }
 
   handleKey(e: KeyboardEvent) {
@@ -61,6 +61,10 @@ export default class GameScene extends Phaser.Scene {
         break
       case 'ArrowRight':
         this.tryMoveTo(1, 0)
+        break
+      case 'ArrowDown':
+        this.tryMoveTo(0, 1)
+        this.dropTimer = 0
         break
     }
   }
