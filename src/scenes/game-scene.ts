@@ -25,6 +25,8 @@ export default class GameScene extends Phaser.Scene {
 
     this.grid = Array.from({ length: GRID_HEIGHT }, () => Array.from({ length: GRID_WIDTH }, () => 0))
 
+    this.input.keyboard?.on('keydown', this.handleKey, this)
+
     this.spawn()
     this.drawGrid()
   }
@@ -37,7 +39,7 @@ export default class GameScene extends Phaser.Scene {
     this.dropTimer += delta
     if (this.dropTimer >= GRAVITY_MS) {
       this.dropTimer = 0
-      if (!this.moveTileDown()) {
+      if (!this.tryMoveTo(0, 1)) {
         this.addCurrentTileToGrid()
         if (!this.spawn()) {
           this.end()
@@ -45,6 +47,21 @@ export default class GameScene extends Phaser.Scene {
       }
 
       this.drawGrid()
+    }
+  }
+
+  handleKey(e: KeyboardEvent) {
+    if (this.gameOver) {
+      return
+    }
+
+    switch (e.key) {
+      case 'ArrowLeft':
+        this.tryMoveTo(-1, 0)
+        break
+      case 'ArrowRight':
+        this.tryMoveTo(1, 0)
+        break
     }
   }
 
@@ -62,9 +79,10 @@ export default class GameScene extends Phaser.Scene {
     return this.isValidCell(this.currentTile.x, this.currentTile.y)
   }
 
-  moveTileDown() {
-    if (this.isValidCell(this.currentTile.x, this.currentTile.y + 1)) {
-      this.currentTile.y += 1
+  tryMoveTo(dx: number, dy: number) {
+    if (this.isValidCell(this.currentTile.x + dx, this.currentTile.y + dy)) {
+      this.currentTile.x += dx
+      this.currentTile.y += dy
       return true
     }
     return false
