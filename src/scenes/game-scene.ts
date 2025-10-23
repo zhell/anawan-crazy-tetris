@@ -12,12 +12,14 @@ export default class GameScene extends Phaser.Scene {
   private grid: Cell[][] = []
   private currentTile!: Tile
   private dropTimer!: number
+  private gameOver!: boolean
 
   constructor() {
     super({ key: SceneKey.Game })
   }
 
   create() {
+    this.gameOver = false
     this.gfx = this.add.graphics()
     this.dropTimer = 0
 
@@ -28,16 +30,27 @@ export default class GameScene extends Phaser.Scene {
   }
 
   update(_: number, delta: number) {
+    if (this.gameOver) {
+      return
+    }
+
     this.dropTimer += delta
     if (this.dropTimer >= GRAVITY_MS) {
       this.dropTimer = 0
       if (!this.moveTileDown()) {
         this.addCurrentTileToGrid()
-        this.spawn()
+        if (!this.spawn()) {
+          this.end()
+        }
       }
 
       this.drawGrid()
     }
+  }
+
+  end() {
+    console.log('game over')
+    this.gameOver = true
   }
 
   addCurrentTileToGrid() {
@@ -46,18 +59,26 @@ export default class GameScene extends Phaser.Scene {
 
   spawn() {
     this.currentTile = { x: 5, y: 10 }
+    return this.isValidCell(this.currentTile.x, this.currentTile.y)
   }
 
   moveTileDown() {
-    if (this.currentTile.y + 1 >= GRID_HEIGHT) {
+    if (this.isValidCell(this.currentTile.x, this.currentTile.y + 1)) {
+      this.currentTile.y += 1
+      return true
+    }
+    return false
+  }
+
+  isValidCell(x: number, y: number) {
+    if (y >= GRID_HEIGHT) {
       return false
     }
 
-    if (this.grid[this.currentTile.y + 1][this.currentTile.x] !== 0) {
+    if (this.grid[y][x] !== 0) {
       return false
     }
 
-    this.currentTile.y += 1
     return true
   }
 
