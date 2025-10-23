@@ -6,7 +6,7 @@ type Tile = {
   x: number
   y: number
 }
-type Shape = Tile[]
+type Shape = Tile[][]
 
 const COLORS = {
   1: 0xd62411, // I
@@ -18,48 +18,195 @@ const COLORS = {
   7: 0x7f0622, // Z
 } as const
 
-export const SHAPES: Record<number, Shape> = {
+const SHAPES: Record<number, Shape> = {
+  // I (4x4)
   1: [
-    { x: -1, y: 0 },
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: 2, y: 0 },
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 2, y: 0 },
+    ],
+    [
+      { x: 1, y: -1 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+      { x: 1, y: 2 },
+    ],
+    [
+      { x: -1, y: 1 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: 2, y: 1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 0, y: 2 },
+    ],
   ],
+  // J
   2: [
-    { x: -1, y: 0 },
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: -1, y: 1 },
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: -1, y: 1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: -1 },
+    ],
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: -1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: -1, y: 1 },
+    ],
   ],
+  // L
   3: [
-    { x: -1, y: 0 },
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: 1, y: 1 },
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: -1, y: -1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: -1, y: -1 },
+    ],
   ],
+  // O (rotation identique)
   4: [
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: 0, y: 1 },
-    { x: 1, y: 1 },
+    [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
   ],
+  // S
   5: [
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: -1, y: 1 },
-    { x: 0, y: 1 },
+    [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: -1, y: 1 },
+      { x: 0, y: 1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: -1, y: 1 },
+      { x: 0, y: 1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+    ],
   ],
+  // T
   6: [
-    { x: -1, y: 0 },
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: 0, y: 1 },
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 0 },
+    ],
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: -1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: -1, y: 0 },
+    ],
   ],
+  // Z
   7: [
-    { x: -1, y: 0 },
-    { x: 0, y: 0 },
-    { x: 0, y: 1 },
-    { x: 1, y: 1 },
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 1, y: -1 },
+      { x: 1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+    ],
+    [
+      { x: -1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: 1, y: -1 },
+      { x: 1, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+    ],
   ],
 }
 
@@ -68,6 +215,7 @@ export default class GameScene extends Phaser.Scene {
   private grid: Cell[][] = []
   private currentTile!: Tile
   private currentShapeId!: number
+  private currentRotation!: number
   private dropTimer!: number
   private gameOver!: boolean
   private gridOffsetX!: number
@@ -137,6 +285,9 @@ export default class GameScene extends Phaser.Scene {
         this.tryMoveTo(0, 1)
         this.dropTimer = 0
         break
+      case 'ArrowUp':
+        this.tryRotate()
+        break
     }
   }
 
@@ -146,7 +297,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   addCurrentTileToGrid() {
-    for (const tile of SHAPES[this.currentShapeId]) {
+    for (const tile of SHAPES[this.currentShapeId][this.currentRotation]) {
       const dx = this.currentTile.x + tile.x
       const dy = this.currentTile.y + tile.y
       this.grid[dy][dx] = this.currentShapeId as Cell
@@ -155,8 +306,14 @@ export default class GameScene extends Phaser.Scene {
 
   spawn() {
     this.currentTile = { x: 4, y: 0 }
+    this.currentRotation = 0
     this.currentShapeId = Phaser.Math.Between(1, Object.keys(SHAPES).length)
     return this.isValidPosition(this.currentTile.x, this.currentTile.y)
+  }
+
+  tryRotate() {
+    const newRotation = (this.currentRotation + 1) % 4
+    this.currentRotation = newRotation
   }
 
   tryMoveTo(dx: number, dy: number) {
@@ -169,7 +326,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   isValidPosition(x: number, y: number) {
-    for (const tile of SHAPES[this.currentShapeId]) {
+    for (const tile of SHAPES[this.currentShapeId][this.currentRotation]) {
       const dx = tile.x + x
       const dy = tile.y + y
       if (dy >= GRID_HEIGHT) {
@@ -206,7 +363,7 @@ export default class GameScene extends Phaser.Scene {
   drawShape() {
     const { x, y } = this.currentTile
     const color = COLORS[this.currentShapeId as keyof typeof COLORS]
-    for (const tile of SHAPES[this.currentShapeId]) {
+    for (const tile of SHAPES[this.currentShapeId][this.currentRotation]) {
       this.drawTileAt(x + tile.x, y + tile.y, color)
     }
   }
