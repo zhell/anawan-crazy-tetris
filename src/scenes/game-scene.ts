@@ -6,11 +6,22 @@ type Tile = {
   x: number
   y: number
 }
+type Shape = Tile[]
+
+export const SHAPES: Record<number, Shape> = {
+  1: [
+    { x: 0, y: 0 },
+    { x: 0, y: 1 },
+    { x: 1, y: 0 },
+    { x: 1, y: 1 },
+  ],
+}
 
 export default class GameScene extends Phaser.Scene {
   private gfx!: Phaser.GameObjects.Graphics
   private grid: Cell[][] = []
   private currentTile!: Tile
+  private currentShapeId!: number
   private dropTimer!: number
   private gameOver!: boolean
 
@@ -80,6 +91,7 @@ export default class GameScene extends Phaser.Scene {
 
   spawn() {
     this.currentTile = { x: 5, y: 10 }
+    this.currentShapeId = 1
     return this.isValidCell(this.currentTile.x, this.currentTile.y)
   }
 
@@ -106,7 +118,7 @@ export default class GameScene extends Phaser.Scene {
 
   drawGrid() {
     this.gfx.clear()
-    this.gfx.fillStyle(0x007899)
+    this.gfx.fillStyle(0xff8426)
 
     for (let y = 0; y < GRID_WIDTH; y++) {
       for (let x = 0; x < GRID_HEIGHT; x++) {
@@ -116,7 +128,14 @@ export default class GameScene extends Phaser.Scene {
       }
     }
 
-    this.drawTileAt(this.currentTile.x, this.currentTile.y)
+    this.drawShape()
+  }
+
+  drawShape() {
+    const { x, y } = this.currentTile
+    for (const tile of SHAPES[this.currentShapeId]) {
+      this.drawTileAt(x + tile.x, y + tile.y)
+    }
   }
 
   drawTileAt(x: number, y: number) {
