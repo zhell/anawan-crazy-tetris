@@ -1,18 +1,64 @@
 import { GRAVITY_MS, GRID_HEIGHT, GRID_WIDTH, TILE_SIZE } from '../consts/globals'
 import SceneKey from '../consts/scene-key'
 
-type Cell = 0 | 1
+type Cell = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
 type Tile = {
   x: number
   y: number
 }
 type Shape = Tile[]
 
+const COLORS = {
+  1: 0xd62411, // I
+  2: 0x007899, // J
+  3: 0xd62411, // L
+  4: 0x10d275, // O
+  5: 0x234975, // S
+  6: 0x94216a, // T
+  7: 0x7f0622, // Z
+} as const
+
 export const SHAPES: Record<number, Shape> = {
   1: [
+    { x: -1, y: 0 },
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 2, y: 0 },
+  ],
+  2: [
+    { x: -1, y: 0 },
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: -1, y: 1 },
+  ],
+  3: [
+    { x: -1, y: 0 },
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 1, y: 1 },
+  ],
+  4: [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 1, y: 1 },
+  ],
+  5: [
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: -1, y: 1 },
+    { x: 0, y: 1 },
+  ],
+  6: [
+    { x: -1, y: 0 },
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+  ],
+  7: [
+    { x: -1, y: 0 },
     { x: 0, y: 0 },
     { x: 0, y: 1 },
-    { x: 1, y: 0 },
     { x: 1, y: 1 },
   ],
 }
@@ -103,13 +149,13 @@ export default class GameScene extends Phaser.Scene {
     for (const tile of SHAPES[this.currentShapeId]) {
       const dx = this.currentTile.x + tile.x
       const dy = this.currentTile.y + tile.y
-      this.grid[dy][dx] = 1
+      this.grid[dy][dx] = this.currentShapeId as Cell
     }
   }
 
   spawn() {
-    this.currentTile = { x: 5, y: 10 }
-    this.currentShapeId = 1
+    this.currentTile = { x: 4, y: 0 }
+    this.currentShapeId = Phaser.Math.Between(1, Object.keys(SHAPES).length)
     return this.isValidPosition(this.currentTile.x, this.currentTile.y)
   }
 
@@ -145,11 +191,11 @@ export default class GameScene extends Phaser.Scene {
     this.gfx.fillRect(0, 0, this.gridOffsetX, height)
     this.gfx.fillRect(width - this.gridOffsetX, 0, this.gridOffsetX, height)
 
-    this.gfx.fillStyle(0xff8426)
     for (let y = 0; y < GRID_WIDTH; y++) {
       for (let x = 0; x < GRID_HEIGHT; x++) {
         if (this.grid[x][y] !== 0) {
-          this.drawTileAt(y, x)
+          const color = COLORS[this.grid[x][y] as keyof typeof COLORS]
+          this.drawTileAt(y, x, color)
         }
       }
     }
@@ -159,12 +205,14 @@ export default class GameScene extends Phaser.Scene {
 
   drawShape() {
     const { x, y } = this.currentTile
+    const color = COLORS[this.currentShapeId as keyof typeof COLORS]
     for (const tile of SHAPES[this.currentShapeId]) {
-      this.drawTileAt(x + tile.x, y + tile.y)
+      this.drawTileAt(x + tile.x, y + tile.y, color)
     }
   }
 
-  drawTileAt(x: number, y: number) {
+  drawTileAt(x: number, y: number, color: number) {
+    this.gfx.fillStyle(color)
     this.gfx.fillRect(this.gridOffsetX + x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE)
   }
 }
