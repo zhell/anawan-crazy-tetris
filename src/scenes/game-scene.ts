@@ -52,6 +52,8 @@ export default class GameScene extends Phaser.Scene {
       this.dropTimer = 0
       if (!this.tryMoveTo(0, 1)) {
         this.addCurrentTileToGrid()
+        this.clearLines()
+
         if (!this.spawn()) {
           this.end()
         }
@@ -59,6 +61,16 @@ export default class GameScene extends Phaser.Scene {
     }
 
     this.drawGrid()
+  }
+
+  clearLines() {
+    for (let y = GRID_HEIGHT - 1; y >= 0; y--) {
+      if (this.grid[y].every((c) => c !== 0)) {
+        this.grid.splice(y, 1)
+        this.grid.unshift(Array.from({ length: GRID_WIDTH }, () => 0))
+        y++
+      }
+    }
   }
 
   handleKey(e: KeyboardEvent) {
