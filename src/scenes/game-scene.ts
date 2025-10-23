@@ -1,4 +1,4 @@
-import { TILE_SIZE } from '../consts/globals'
+import { GRAVITY_MS, TILE_SIZE } from '../consts/globals'
 import SceneKey from '../consts/scene-key'
 
 type Cell = 0 | 1
@@ -11,6 +11,7 @@ export default class GameScene extends Phaser.Scene {
   private gfx!: Phaser.GameObjects.Graphics
   private grid: Cell[][] = []
   private currentTile!: Tile
+  private dropTimer!: number
 
   constructor() {
     super({ key: SceneKey.Game })
@@ -19,11 +20,16 @@ export default class GameScene extends Phaser.Scene {
   create() {
     this.gfx = this.add.graphics()
     this.currentTile = { x: 5, y: 0 }
+    this.dropTimer = 0
   }
 
-  update() {
-    this.drawTile()
-    this.moveTileDown()
+  update(_: number, delta: number) {
+    this.dropTimer += delta
+    if (this.dropTimer >= GRAVITY_MS) {
+      this.dropTimer = 0
+      this.drawTile()
+      this.moveTileDown()
+    }
   }
 
   moveTileDown() {
