@@ -313,7 +313,26 @@ export default class GameScene extends Phaser.Scene {
 
   tryRotate() {
     const newRotation = (this.currentRotation + 1) % 4
-    this.currentRotation = newRotation
+    const kicks: Tile[] = [
+      { x: 0, y: 0 },
+      { x: -1, y: 0 },
+      { x: 1, y: 0 },
+      { x: -2, y: 0 },
+      { x: 2, y: 0 },
+      { x: 0, y: -1 },
+    ]
+
+    for (const kick of kicks) {
+      const dx = this.currentTile.x + kick.x
+      const dy = this.currentTile.y + kick.y
+      if (this.isValidPosition(dx, dy, newRotation)) {
+        this.currentRotation = newRotation
+        this.currentTile = { x: dx, y: dy }
+        return true
+      }
+    }
+
+    return false
   }
 
   tryMoveTo(dx: number, dy: number) {
@@ -325,11 +344,12 @@ export default class GameScene extends Phaser.Scene {
     return false
   }
 
-  isValidPosition(x: number, y: number) {
-    for (const tile of SHAPES[this.currentShapeId][this.currentRotation]) {
+  isValidPosition(x: number, y: number, targetRotation?: number) {
+    const rotation = targetRotation || this.currentRotation
+    for (const tile of SHAPES[this.currentShapeId][rotation]) {
       const dx = tile.x + x
       const dy = tile.y + y
-      if (dy >= GRID_HEIGHT) {
+      if (dx < 0 || dx >= GRID_WIDTH || dy >= GRID_HEIGHT) {
         return false
       }
       if (this.grid[dy][dx] !== 0) {
