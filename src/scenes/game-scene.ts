@@ -9,7 +9,7 @@ type Tile = {
 type Shape = Tile[][]
 
 const COLORS = {
-  1: 0xd62411, // I
+  1: 0x68aed4, // I
   2: 0x007899, // J
   3: 0xd62411, // L
   4: 0x10d275, // O
