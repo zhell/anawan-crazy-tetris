@@ -1,5 +1,6 @@
 import { GRAVITY_MS, GRID_HEIGHT, GRID_WIDTH, TILE_SIZE } from '../consts/globals'
 import SceneKey from '../consts/scene-key'
+import Bag from '../utils/bag'
 
 type Cell = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
 type Tile = {
@@ -219,6 +220,7 @@ export default class GameScene extends Phaser.Scene {
   private dropTimer!: number
   private gameOver!: boolean
   private gridOffsetX!: number
+  private bag!: Bag
 
   constructor() {
     super({ key: SceneKey.Game })
@@ -229,6 +231,7 @@ export default class GameScene extends Phaser.Scene {
     this.gfx = this.add.graphics()
     this.dropTimer = 0
     this.gridOffsetX = (this.scale.width - TILE_SIZE * GRID_WIDTH) / 2
+    this.bag = new Bag(Object.keys(SHAPES).length)
 
     this.grid = Array.from({ length: GRID_HEIGHT }, () => Array.from({ length: GRID_WIDTH }, () => 0))
 
@@ -307,7 +310,7 @@ export default class GameScene extends Phaser.Scene {
   spawn() {
     this.currentTile = { x: 4, y: 0 }
     this.currentRotation = 0
-    this.currentShapeId = Phaser.Math.Between(1, Object.keys(SHAPES).length)
+    this.currentShapeId = this.bag.next()
     return this.isValidPosition(this.currentTile.x, this.currentTile.y)
   }
 
