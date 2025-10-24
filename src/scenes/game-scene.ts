@@ -250,12 +250,7 @@ export default class GameScene extends Phaser.Scene {
     if (this.dropTimer >= GRAVITY_MS) {
       this.dropTimer = 0
       if (!this.tryMoveTo(0, 1)) {
-        this.addCurrentTileToGrid()
-        this.clearLines()
-
-        if (!this.spawn()) {
-          this.end()
-        }
+        this.updateBoard()
       }
     }
 
@@ -291,6 +286,24 @@ export default class GameScene extends Phaser.Scene {
       case 'ArrowUp':
         this.tryRotate()
         break
+      case ' ':
+        e.preventDefault()
+        this.hardDrop()
+    }
+  }
+
+  hardDrop() {
+    while (this.tryMoveTo(0, 1)) {}
+    this.dropTimer = 0
+    this.updateBoard()
+  }
+
+  updateBoard() {
+    this.addCurrentTileToGrid()
+    this.clearLines()
+
+    if (!this.spawn()) {
+      this.end()
     }
   }
 
