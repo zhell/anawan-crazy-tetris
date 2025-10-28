@@ -226,6 +226,7 @@ export default class GameScene extends Phaser.Scene {
   private hudLinesValue!: Phaser.GameObjects.Text
   private lines!: number
   private hudNextGfx!: Phaser.GameObjects.Graphics
+  private gameOverContainer!: Phaser.GameObjects.Container
 
   constructor() {
     super({ key: SceneKey.Game })
@@ -264,6 +265,18 @@ export default class GameScene extends Phaser.Scene {
 
     this.spawn()
     this.drawGrid()
+
+    const { width, height } = this.scale
+    this.gameOverContainer = this.add.container(0, 0).setDepth(200).setVisible(false)
+    const gameOverBg = this.add.rectangle(0, 0, width, height, 0x000000, 0.75).setOrigin(0)
+    const gameOverText = this.add
+      .text(width / 2, height / 2, 'GAME OVER', {
+        fontFamily: 'Arial',
+        fontSize: '48px',
+        color: '#ffffff',
+      })
+      .setOrigin(0.5)
+    this.gameOverContainer.add([gameOverBg, gameOverText])
   }
 
   update(_: number, delta: number) {
@@ -300,7 +313,7 @@ export default class GameScene extends Phaser.Scene {
 
   handleKey(e: KeyboardEvent) {
     if (this.gameOver) {
-      return
+      this.scene.restart()
     }
 
     switch (e.key) {
@@ -339,7 +352,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   end() {
-    console.log('game over')
+    this.gameOverContainer.setVisible(true)
     this.gameOver = true
   }
 
@@ -470,8 +483,8 @@ export default class GameScene extends Phaser.Scene {
     if (y < 0) return
     this.gfx.fillStyle(color)
     this.gfx.fillRect(
-      this.gridOffsetX + x * TILE_SIZE - 2,
-      y * TILE_SIZE + this.gridOffsetY - 2,
+      this.gridOffsetX + x * TILE_SIZE + 2,
+      y * TILE_SIZE + this.gridOffsetY + 4,
       TILE_SIZE - 4,
       TILE_SIZE - 4
     )
