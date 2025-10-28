@@ -7,13 +7,25 @@ export default class Bag {
     this.bag = []
   }
 
-  next(level: number): number {
+  next(level: number = 1): number {
     if (this.bag.length === 0) {
-      this.bag = Array.from({ length: Math.min(this.size, this.size + level - 4) }, (_, i) => i + 1)
-      for (let i = this.bag.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
-        ;[this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]]
+      const weights: number[] = []
+      const adjustedSize = Math.min(this.size, this.size + level - 4)
+
+      for (let id = 1; id <= adjustedSize; id++) {
+        const weight = adjustedSize - id + 1
+        for (let n = 0; n < weight; n++) {
+          weights.push(id)
+        }
       }
+
+      for (let i = weights.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[weights[i], weights[j]] = [weights[j], weights[i]]
+      }
+
+      this.bag = weights
+      console.log(this.bag)
     }
 
     return this.bag.pop()!
