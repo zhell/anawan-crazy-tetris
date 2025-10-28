@@ -416,6 +416,10 @@ export default class GameScene extends Phaser.Scene {
     for (const tile of SHAPES[this.currentShapeId][this.currentRotation]) {
       const dx = this.currentTile.x + tile.x
       const dy = this.currentTile.y + tile.y
+      if (dy < 0) {
+        this.end()
+        return
+      }
       this.grid[dy][dx] = this.currentShapeId as Cell
     }
   }
@@ -453,7 +457,7 @@ export default class GameScene extends Phaser.Scene {
     for (const p of shape) {
       const x = offsetX + p.x * cell
       const y = offsetY + p.y * cell
-      this.hudNextGfx.fillRect(x - 1, y - 1, cell - 2, cell - 2)
+      this.hudNextGfx.fillRect(x - 1, y + 1, cell - 2, cell - 2)
     }
   }
 
@@ -498,7 +502,7 @@ export default class GameScene extends Phaser.Scene {
       if (dx < 0 || dx >= GRID_WIDTH || dy >= GRID_HEIGHT) {
         return false
       }
-      if (dy > 0 && this.grid[dy][dx] !== 0) {
+      if (dy >= 0 && this.grid[dy][dx] !== 0) {
         return false
       }
     }
