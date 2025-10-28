@@ -2,7 +2,7 @@ import { GRAVITY_MS, GRID_HEIGHT, GRID_WIDTH, TILE_SIZE } from '../consts/global
 import SceneKey from '../consts/scene-key'
 import Bag from '../utils/bag'
 
-type Cell = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+type Cell = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 type Tile = {
   x: number
   y: number
@@ -10,13 +10,16 @@ type Tile = {
 type Shape = Tile[][]
 
 const COLORS = {
-  1: 0x77d6c1, // I
-  2: 0x1c92a7, // J
-  3: 0xd1401f, // L
-  4: 0xffd832, // O
-  5: 0x9cb93b, // S
-  6: 0x601761, // T
-  7: 0xd9243c, // Z
+  1: 0x77d6c1,
+  2: 0x1c92a7,
+  3: 0xd1401f,
+  4: 0xffd832,
+  5: 0x9cb93b,
+  6: 0x601761,
+  7: 0xd9243c,
+  8: 0xc03b94,
+  9: 0x293b49,
+  10: 0x833f34,
 } as const
 
 const SHAPES: Record<number, Shape> = {
@@ -93,28 +96,58 @@ const SHAPES: Record<number, Shape> = {
   ],
   5: [
     [
-      { x: -1, y: 0 },
       { x: 0, y: -1 },
-      { x: 1, y: 0 },
-    ],
-    [
-      { x: 0, y: -1 },
-      { x: 1, y: 0 },
-      { x: 0, y: 1 },
-    ],
-    [
-      { x: -1, y: -1 },
       { x: 0, y: 0 },
-      { x: 1, y: -1 },
+      { x: 0, y: 1 },
+      { x: -1, y: 0 },
+      { x: 1, y: 0 },
     ],
     [
       { x: 0, y: -1 },
-      { x: -1, y: 0 },
+      { x: 0, y: 0 },
       { x: 0, y: 1 },
+      { x: -1, y: 0 },
+      { x: 1, y: 0 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: -1, y: 0 },
+      { x: 1, y: 0 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 0, y: 0 },
+      { x: 0, y: 1 },
+      { x: -1, y: 0 },
+      { x: 1, y: 0 },
     ],
   ],
   6: [
     [
+      { x: -1, y: 0 },
+      { x: 0, y: -1 },
+      { x: 1, y: 0 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+    ],
+    [
+      { x: -1, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: -1 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: -1, y: 0 },
+      { x: 0, y: 1 },
+    ],
+  ],
+  7: [
+    [
       { x: -1, y: -1 },
       { x: 0, y: 0 },
       { x: 1, y: 1 },
@@ -135,7 +168,7 @@ const SHAPES: Record<number, Shape> = {
       { x: 1, y: -1 },
     ],
   ],
-  7: [
+  8: [
     [
       { x: -1, y: -1 },
       { x: 0, y: 0 },
@@ -201,7 +234,7 @@ export default class GameScene extends Phaser.Scene {
 
   create() {
     this.lines = 0
-    this.level = 1
+    this.level = 10
     this.gameOver = false
     this.gfx = this.add.graphics()
     this.dropTimer = 0

@@ -25,7 +25,6 @@ export default class Bag {
       }
 
       this.bag = weights
-      console.log(this.bag)
     }
 
     return this.bag.pop()!
