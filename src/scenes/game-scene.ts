@@ -228,6 +228,11 @@ export default class GameScene extends Phaser.Scene {
   private hudNextGfx!: Phaser.GameObjects.Graphics
   private gameOverContainer!: Phaser.GameObjects.Container
 
+  private touchStartX: number = 0
+  private touchStartY: number = 0
+  private touchStartTime: number = 0
+  private lastDragX: number = 0
+
   constructor() {
     super({ key: SceneKey.Game })
   }
@@ -245,6 +250,9 @@ export default class GameScene extends Phaser.Scene {
     this.nextShapeId = this.bag.next()
 
     this.input.keyboard?.on('keydown', this.handleKey, this)
+    this.input.on('pointerdown', this.handleTouchStart, this)
+    this.input.on('pointermove', this.handleTouchMove, this)
+    this.input.on('pointerup', this.handleTouchEnd, this)
 
     this.add.rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x030710).setOrigin(0)
     this.add
@@ -308,6 +316,54 @@ export default class GameScene extends Phaser.Scene {
     if (cleared > 0) {
       this.lines += cleared
       this.hudLinesValue.setText(String(this.lines))
+    }
+  }
+
+  handleTouchStart(pointer: Phaser.Input.Pointer) {
+    this.touchStartX = pointer.x
+    this.touchStartY = pointer.y
+    this.lastDragX = pointer.x
+    this.touchStartTime = pointer.downTime
+  }
+
+  handleTouchMove(pointer: Phaser.Input.Pointer) {
+    if (!pointer.isDown) return
+
+    const deltaX = pointer.x - this.lastDragX
+
+    if (Math.abs(deltaX) >= TILE_SIZE / 2) {
+      const dir = deltaX > 0 ? 1 : -1
+      this.tryMoveTo(dir, 0)
+      this.lastDragX = pointer.x
+    }
+  }
+
+  handleTouchEnd(pointer: Phaser.Input.Pointer) {
+    if (this.gameOver) {
+      this.scene.restart()
+    }
+
+    const deltaX = pointer.x - this.touchStartX
+    const deltaY = pointer.y - this.touchStartY
+    const duration = pointer.upTime - this.touchStartTime
+
+    const absX = Math.abs(deltaX)
+    const absY = Math.abs(deltaY)
+
+    if (absX < 10 && absY < 10) {
+      this.tryRotate()
+      return
+    }
+
+    if (absY > absX && deltaY > 10) {
+      const speed = deltaY / duration
+
+      if (speed > 1.0) {
+        this.hardDrop()
+      } else {
+        this.tryMoveTo(0, 1)
+        this.dropTimer = 0
+      }
     }
   }
 
