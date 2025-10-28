@@ -7,9 +7,9 @@ export default class Bag {
     this.bag = []
   }
 
-  next(): number {
+  next(level: number): number {
     if (this.bag.length === 0) {
-      this.bag = Array.from({ length: this.size }, (_, i) => i + 1)
+      this.bag = Array.from({ length: Math.min(this.size, this.size + level - 4) }, (_, i) => i + 1)
       for (let i = this.bag.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1))
         ;[this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]]

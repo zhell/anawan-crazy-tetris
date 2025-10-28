@@ -20,48 +20,23 @@ const COLORS = {
 } as const
 
 const SHAPES: Record<number, Shape> = {
-  1: [
-    [
-      { x: -1, y: 0 },
-      { x: 0, y: -1 },
-      { x: 1, y: 0 },
-    ],
-    [
-      { x: 0, y: -1 },
-      { x: 1, y: 0 },
-      { x: 0, y: 1 },
-    ],
-    [
-      { x: -1, y: -1 },
-      { x: 0, y: 0 },
-      { x: 1, y: -1 },
-    ],
-    [
-      { x: 0, y: -1 },
-      { x: -1, y: 0 },
-      { x: 0, y: 1 },
-    ],
-  ],
+  1: [[{ x: 0, y: 0 }], [{ x: 0, y: 0 }], [{ x: 0, y: 0 }], [{ x: 0, y: 0 }]],
   2: [
     [
-      { x: -1, y: -1 },
       { x: 0, y: 0 },
+      { x: 1, y: 0 },
+    ],
+    [
+      { x: 1, y: 0 },
       { x: 1, y: 1 },
     ],
     [
-      { x: -1, y: 1 },
-      { x: 0, y: 0 },
-      { x: 1, y: -1 },
-    ],
-    [
-      { x: -1, y: -1 },
-      { x: 0, y: 0 },
+      { x: 0, y: 1 },
       { x: 1, y: 1 },
     ],
     [
-      { x: -1, y: 1 },
       { x: 0, y: 0 },
-      { x: 1, y: -1 },
+      { x: 0, y: 1 },
     ],
   ],
   3: [
@@ -89,84 +64,109 @@ const SHAPES: Record<number, Shape> = {
   4: [
     [
       { x: -1, y: -1 },
-      { x: 0, y: 0 },
-      { x: 1, y: 0 },
+      { x: -1, y: 0 },
+      { x: -1, y: 1 },
       { x: 0, y: 1 },
       { x: 1, y: 1 },
-      { x: 2, y: 2 },
-    ],
-    [
-      { x: 2, y: -1 },
-      { x: 0, y: 0 },
-      { x: 1, y: 0 },
-      { x: 0, y: 1 },
-      { x: 1, y: 1 },
-      { x: -1, y: 2 },
     ],
     [
       { x: -1, y: -1 },
-      { x: 0, y: 0 },
-      { x: 1, y: 0 },
-      { x: 0, y: 1 },
-      { x: 1, y: 1 },
-      { x: 2, y: 2 },
+      { x: -1, y: 0 },
+      { x: -1, y: 1 },
+      { x: 0, y: -1 },
+      { x: 1, y: -1 },
     ],
     [
-      { x: 2, y: -1 },
-      { x: 0, y: 0 },
+      { x: 1, y: -1 },
       { x: 1, y: 0 },
-      { x: 0, y: 1 },
       { x: 1, y: 1 },
-      { x: -1, y: 2 },
+      { x: 0, y: -1 },
+      { x: -1, y: -1 },
+    ],
+    [
+      { x: 1, y: -1 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+      { x: 0, y: 1 },
+      { x: -1, y: 1 },
     ],
   ],
   5: [
     [
-      { x: -1, y: -1 },
       { x: -1, y: 0 },
-      { x: -1, y: 1 },
+      { x: 0, y: -1 },
+      { x: 1, y: 0 },
+    ],
+    [
+      { x: 0, y: -1 },
+      { x: 1, y: 0 },
       { x: 0, y: 1 },
-      { x: 1, y: 1 },
     ],
     [
       { x: -1, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: -1 },
+    ],
+    [
+      { x: 0, y: -1 },
       { x: -1, y: 0 },
-      { x: -1, y: 1 },
-      { x: 0, y: -1 },
-      { x: 1, y: -1 },
-    ],
-    [
-      { x: 1, y: -1 },
-      { x: 1, y: 0 },
-      { x: 1, y: 1 },
-      { x: 0, y: -1 },
-      { x: -1, y: -1 },
-    ],
-    [
-      { x: 1, y: -1 },
-      { x: 1, y: 0 },
-      { x: 1, y: 1 },
       { x: 0, y: 1 },
-      { x: -1, y: 1 },
     ],
   ],
-  6: [[{ x: 0, y: 0 }], [{ x: 0, y: 0 }], [{ x: 0, y: 0 }], [{ x: 0, y: 0 }]],
+  6: [
+    [
+      { x: -1, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: -1, y: 1 },
+      { x: 0, y: 0 },
+      { x: 1, y: -1 },
+    ],
+    [
+      { x: -1, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 1 },
+    ],
+    [
+      { x: -1, y: 1 },
+      { x: 0, y: 0 },
+      { x: 1, y: -1 },
+    ],
+  ],
   7: [
     [
+      { x: -1, y: -1 },
       { x: 0, y: 0 },
       { x: 1, y: 0 },
-    ],
-    [
-      { x: 1, y: 0 },
-      { x: 1, y: 1 },
-    ],
-    [
       { x: 0, y: 1 },
       { x: 1, y: 1 },
+      { x: 2, y: 2 },
     ],
     [
+      { x: 2, y: -1 },
       { x: 0, y: 0 },
+      { x: 1, y: 0 },
       { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: -1, y: 2 },
+    ],
+    [
+      { x: -1, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: 2, y: 2 },
+    ],
+    [
+      { x: 2, y: -1 },
+      { x: 0, y: 0 },
+      { x: 1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: -1, y: 2 },
     ],
   ],
 }
@@ -210,7 +210,7 @@ export default class GameScene extends Phaser.Scene {
     this.bag = new Bag(Object.keys(SHAPES).length)
 
     this.grid = Array.from({ length: GRID_HEIGHT }, () => Array.from({ length: GRID_WIDTH }, () => 0))
-    this.nextShapeId = this.bag.next()
+    this.nextShapeId = this.bag.next(this.level)
 
     this.input.keyboard?.on('keydown', this.handleKey, this)
     this.input.on('pointerdown', this.handleTouchStart, this)
@@ -291,7 +291,7 @@ export default class GameScene extends Phaser.Scene {
       this.lines += cleared
       this.hudLinesValue.setText(String(this.lines))
 
-      this.level = Math.ceil(this.lines / 5)
+      this.level = Math.floor(this.lines / 5) + 1
       this.hudLevelValue.setText(String(this.level))
     }
   }
@@ -405,7 +405,7 @@ export default class GameScene extends Phaser.Scene {
     this.currentTile = { x: 4, y: 0 }
     this.currentRotation = 0
     this.currentShapeId = this.nextShapeId
-    this.nextShapeId = this.bag.next()
+    this.nextShapeId = this.bag.next(this.level)
     this.drawNextShape()
     return this.isValidPosition(this.currentTile.x, this.currentTile.y)
   }
