@@ -220,17 +220,22 @@ export default class GameScene extends Phaser.Scene {
   private dropTimer!: number
   private gameOver!: boolean
   private gridOffsetX!: number
+  private gridOffsetY!: number
   private bag!: Bag
+  private hudLinesValue!: Phaser.GameObjects.Text
+  private lines!: number
 
   constructor() {
     super({ key: SceneKey.Game })
   }
 
   create() {
+    this.lines = 0
     this.gameOver = false
     this.gfx = this.add.graphics()
     this.dropTimer = 0
     this.gridOffsetX = (this.scale.width - TILE_SIZE * GRID_WIDTH) / 2
+    this.gridOffsetY = this.scale.height - TILE_SIZE * GRID_HEIGHT
     this.bag = new Bag(Object.keys(SHAPES).length)
 
     this.grid = Array.from({ length: GRID_HEIGHT }, () => Array.from({ length: GRID_WIDTH }, () => 0))
@@ -239,6 +244,23 @@ export default class GameScene extends Phaser.Scene {
 
     this.spawn()
     this.drawGrid()
+
+    const hudShape = this.add
+      .rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x16171a)
+      .setOrigin(0)
+    const hudLines = this.add
+      .rectangle(this.gridOffsetX + TILE_SIZE * 5, 32, TILE_SIZE * 5, this.gridOffsetY - 32 * 2, 0x16171a)
+      .setOrigin(0)
+    const hudLinesText = this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 16, 'LINES', {
+      fontFamily: 'Arial',
+      fontSize: '24px',
+      color: '#ffffff',
+    })
+    this.hudLinesValue = this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 52, String(this.lines), {
+      fontFamily: 'Arial',
+      fontSize: '24px',
+      color: '#ffffff',
+    })
   }
 
   update(_: number, delta: number) {
@@ -258,12 +280,18 @@ export default class GameScene extends Phaser.Scene {
   }
 
   clearLines() {
+    let cleared = 0
     for (let y = GRID_HEIGHT - 1; y >= 0; y--) {
       if (this.grid[y].every((c) => c !== 0)) {
         this.grid.splice(y, 1)
         this.grid.unshift(Array.from({ length: GRID_WIDTH }, () => 0))
         y++
+        cleared++
       }
+    }
+    if (cleared > 0) {
+      this.lines += cleared
+      this.hudLinesValue.setText(String(this.lines))
     }
   }
 
@@ -383,6 +411,7 @@ export default class GameScene extends Phaser.Scene {
     this.gfx.fillStyle(0x002859)
     this.gfx.fillRect(0, 0, this.gridOffsetX, height)
     this.gfx.fillRect(width - this.gridOffsetX, 0, this.gridOffsetX, height)
+    this.gfx.fillRect(0, 0, width, this.gridOffsetY)
 
     for (let y = 0; y < GRID_WIDTH; y++) {
       for (let x = 0; x < GRID_HEIGHT; x++) {
@@ -406,6 +435,6 @@ export default class GameScene extends Phaser.Scene {
 
   drawTileAt(x: number, y: number, color: number) {
     this.gfx.fillStyle(color)
-    this.gfx.fillRect(this.gridOffsetX + x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+    this.gfx.fillRect(this.gridOffsetX + x * TILE_SIZE, y * TILE_SIZE + this.gridOffsetY, TILE_SIZE, TILE_SIZE)
   }
 }
