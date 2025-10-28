@@ -216,6 +216,7 @@ export default class GameScene extends Phaser.Scene {
   private grid: Cell[][] = []
   private currentTile!: Tile
   private currentShapeId!: number
+  private nextShapeId!: number
   private currentRotation!: number
   private dropTimer!: number
   private gameOver!: boolean
@@ -224,6 +225,7 @@ export default class GameScene extends Phaser.Scene {
   private bag!: Bag
   private hudLinesValue!: Phaser.GameObjects.Text
   private lines!: number
+  private hudNextGfx!: Phaser.GameObjects.Graphics
 
   constructor() {
     super({ key: SceneKey.Game })
@@ -239,19 +241,15 @@ export default class GameScene extends Phaser.Scene {
     this.bag = new Bag(Object.keys(SHAPES).length)
 
     this.grid = Array.from({ length: GRID_HEIGHT }, () => Array.from({ length: GRID_WIDTH }, () => 0))
+    this.nextShapeId = this.bag.next()
 
     this.input.keyboard?.on('keydown', this.handleKey, this)
 
-    this.spawn()
-    this.drawGrid()
-
-    const hudShape = this.add
-      .rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x16171a)
-      .setOrigin(0)
-    const hudLines = this.add
+    this.add.rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x16171a).setOrigin(0)
+    this.add
       .rectangle(this.gridOffsetX + TILE_SIZE * 5, 32, TILE_SIZE * 5, this.gridOffsetY - 32 * 2, 0x16171a)
       .setOrigin(0)
-    const hudLinesText = this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 16, 'LINES', {
+    this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 16, 'LINES', {
       fontFamily: 'Arial',
       fontSize: '24px',
       color: '#ffffff',
@@ -261,6 +259,11 @@ export default class GameScene extends Phaser.Scene {
       fontSize: '24px',
       color: '#ffffff',
     })
+
+    this.hudNextGfx = this.add.graphics().setDepth(100)
+
+    this.spawn()
+    this.drawGrid()
   }
 
   update(_: number, delta: number) {
@@ -351,8 +354,38 @@ export default class GameScene extends Phaser.Scene {
   spawn() {
     this.currentTile = { x: 4, y: 0 }
     this.currentRotation = 0
-    this.currentShapeId = this.bag.next()
+    this.currentShapeId = this.nextShapeId
+    this.nextShapeId = this.bag.next()
+    this.drawNextShape()
     return this.isValidPosition(this.currentTile.x, this.currentTile.y)
+  }
+
+  drawNextShape() {
+    this.hudNextGfx.clear()
+
+    const id = this.nextShapeId
+    const color = COLORS[id as keyof typeof COLORS]
+    const shape = SHAPES[id][0]
+    const cell = TILE_SIZE * 0.6
+
+    const xs = shape.map((p) => p.x)
+    const ys = shape.map((p) => p.y)
+    const minx = Math.min(...xs)
+    const maxx = Math.max(...xs)
+    const miny = Math.min(...ys)
+    const maxy = Math.max(...ys)
+    const w = (maxx - minx + 1) * cell
+    const h = (maxy - miny + 1) * cell
+
+    const offsetX = TILE_SIZE * 3.75 - w / 2 - minx * cell
+    const offsetY = TILE_SIZE * 2 - h / 2 - miny * cell
+
+    this.hudNextGfx.fillStyle(color)
+    for (const p of shape) {
+      const x = offsetX + p.x * cell
+      const y = offsetY + p.y * cell
+      this.hudNextGfx.fillRect(x, y, cell, cell)
+    }
   }
 
   tryRotate() {
