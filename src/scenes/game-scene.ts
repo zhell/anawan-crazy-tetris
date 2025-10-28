@@ -429,7 +429,7 @@ export default class GameScene extends Phaser.Scene {
       if (dx < 0 || dx >= GRID_WIDTH || dy >= GRID_HEIGHT) {
         return false
       }
-      if (this.grid[dy][dx] !== 0) {
+      if (dy > 0 && this.grid[dy][dx] !== 0) {
         return false
       }
     }
@@ -467,6 +467,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   drawTileAt(x: number, y: number, color: number) {
+    if (y < 0) return
     this.gfx.fillStyle(color)
     this.gfx.fillRect(
       this.gridOffsetX + x * TILE_SIZE - 2,
