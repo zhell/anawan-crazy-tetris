@@ -422,7 +422,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   isValidPosition(x: number, y: number, targetRotation?: number) {
-    const rotation = targetRotation || this.currentRotation
+    const rotation = targetRotation ?? this.currentRotation
     for (const tile of SHAPES[this.currentShapeId][rotation]) {
       const dx = tile.x + x
       const dy = tile.y + y
