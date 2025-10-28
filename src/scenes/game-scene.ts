@@ -184,7 +184,9 @@ export default class GameScene extends Phaser.Scene {
   private gridOffsetY!: number
   private bag!: Bag
   private hudLinesValue!: Phaser.GameObjects.Text
+  private hudLevelValue!: Phaser.GameObjects.Text
   private lines!: number
+  private level!: number
   private hudNextGfx!: Phaser.GameObjects.Graphics
   private gameOverContainer!: Phaser.GameObjects.Container
 
@@ -199,6 +201,7 @@ export default class GameScene extends Phaser.Scene {
 
   create() {
     this.lines = 0
+    this.level = 1
     this.gameOver = false
     this.gfx = this.add.graphics()
     this.dropTimer = 0
@@ -214,16 +217,27 @@ export default class GameScene extends Phaser.Scene {
     this.input.on('pointermove', this.handleTouchMove, this)
     this.input.on('pointerup', this.handleTouchEnd, this)
 
-    this.add.rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x030710).setOrigin(0)
+    this.add.rectangle(this.gridOffsetX, 32, TILE_SIZE * 3, this.gridOffsetY - 32 * 2, 0x030710).setOrigin(0)
     this.add
-      .rectangle(this.gridOffsetX + TILE_SIZE * 5, 32, TILE_SIZE * 5, this.gridOffsetY - 32 * 2, 0x030710)
+      .rectangle(this.gridOffsetX + TILE_SIZE * 4, 32, TILE_SIZE * 6, this.gridOffsetY - 32 * 2, 0x030710)
       .setOrigin(0)
-    this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 16, 'LINES', {
+    this.add.text(this.gridOffsetX + TILE_SIZE * 4 + 16, 32 + 16, 'LEVEL', {
       fontFamily: 'Arial',
       fontSize: '24px',
       color: '#ffffff',
     })
-    this.hudLinesValue = this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 52, String(this.lines), {
+    this.hudLevelValue = this.add.text(this.gridOffsetX + TILE_SIZE * 4 + 16, 32 + 52, String(this.level), {
+      fontFamily: 'Arial',
+      fontSize: '24px',
+      color: '#ffffff',
+    })
+
+    this.add.text(this.gridOffsetX + TILE_SIZE * 7 + 16, 32 + 16, 'LINES', {
+      fontFamily: 'Arial',
+      fontSize: '24px',
+      color: '#ffffff',
+    })
+    this.hudLinesValue = this.add.text(this.gridOffsetX + TILE_SIZE * 7 + 16, 32 + 52, String(this.lines), {
       fontFamily: 'Arial',
       fontSize: '24px',
       color: '#ffffff',
@@ -276,6 +290,9 @@ export default class GameScene extends Phaser.Scene {
     if (cleared > 0) {
       this.lines += cleared
       this.hudLinesValue.setText(String(this.lines))
+
+      this.level = Math.ceil(this.lines / 5)
+      this.hudLevelValue.setText(String(this.level))
     }
   }
 
@@ -410,7 +427,7 @@ export default class GameScene extends Phaser.Scene {
     const w = (maxx - minx + 1) * cell
     const h = (maxy - miny + 1) * cell
 
-    const offsetX = TILE_SIZE * 3.75 - w / 2 - minx * cell
+    const offsetX = TILE_SIZE * 3.25 - w / 2 - minx * cell
     const offsetY = TILE_SIZE * 2 - h / 2 - miny * cell
 
     this.hudNextGfx.fillStyle(color)
