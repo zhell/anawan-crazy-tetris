@@ -10,13 +10,13 @@ type Tile = {
 type Shape = Tile[][]
 
 const COLORS = {
-  1: 0x68aed4, // I
-  2: 0x007899, // J
-  3: 0xd62411, // L
-  4: 0x10d275, // O
-  5: 0x234975, // S
-  6: 0x94216a, // T
-  7: 0x7f0622, // Z
+  1: 0x77d6c1, // I
+  2: 0x1c92a7, // J
+  3: 0xd1401f, // L
+  4: 0xffd832, // O
+  5: 0x9cb93b, // S
+  6: 0x601761, // T
+  7: 0xd9243c, // Z
 } as const
 
 const SHAPES: Record<number, Shape> = {
@@ -245,9 +245,9 @@ export default class GameScene extends Phaser.Scene {
 
     this.input.keyboard?.on('keydown', this.handleKey, this)
 
-    this.add.rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x16171a).setOrigin(0)
+    this.add.rectangle(this.gridOffsetX, 32, TILE_SIZE * 4, this.gridOffsetY - 32 * 2, 0x030710).setOrigin(0)
     this.add
-      .rectangle(this.gridOffsetX + TILE_SIZE * 5, 32, TILE_SIZE * 5, this.gridOffsetY - 32 * 2, 0x16171a)
+      .rectangle(this.gridOffsetX + TILE_SIZE * 5, 32, TILE_SIZE * 5, this.gridOffsetY - 32 * 2, 0x030710)
       .setOrigin(0)
     this.add.text(this.gridOffsetX + TILE_SIZE * 5 + 16, 32 + 16, 'LINES', {
       fontFamily: 'Arial',
@@ -384,7 +384,7 @@ export default class GameScene extends Phaser.Scene {
     for (const p of shape) {
       const x = offsetX + p.x * cell
       const y = offsetY + p.y * cell
-      this.hudNextGfx.fillRect(x, y, cell, cell)
+      this.hudNextGfx.fillRect(x - 1, y - 1, cell - 2, cell - 2)
     }
   }
 
@@ -441,7 +441,7 @@ export default class GameScene extends Phaser.Scene {
     this.gfx.clear()
     const { width, height } = this.scale
 
-    this.gfx.fillStyle(0x002859)
+    this.gfx.fillStyle(0x353658)
     this.gfx.fillRect(0, 0, this.gridOffsetX, height)
     this.gfx.fillRect(width - this.gridOffsetX, 0, this.gridOffsetX, height)
     this.gfx.fillRect(0, 0, width, this.gridOffsetY)
@@ -468,6 +468,11 @@ export default class GameScene extends Phaser.Scene {
 
   drawTileAt(x: number, y: number, color: number) {
     this.gfx.fillStyle(color)
-    this.gfx.fillRect(this.gridOffsetX + x * TILE_SIZE, y * TILE_SIZE + this.gridOffsetY, TILE_SIZE, TILE_SIZE)
+    this.gfx.fillRect(
+      this.gridOffsetX + x * TILE_SIZE - 2,
+      y * TILE_SIZE + this.gridOffsetY - 2,
+      TILE_SIZE - 4,
+      TILE_SIZE - 4
+    )
   }
 }

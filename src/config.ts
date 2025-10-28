@@ -16,6 +16,6 @@ export const GameConfig: Phaser.Types.Core.GameConfig = {
   pixelArt: true,
   roundPixels: false,
   antialias: false,
-  backgroundColor: '#16171a',
+  backgroundColor: '#030710',
   scene: [BootScene, PreloaderScene, GameScene],
 }
