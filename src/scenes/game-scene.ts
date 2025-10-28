@@ -201,6 +201,44 @@ const SHAPES: Record<number, Shape> = {
   9: [
     [
       { x: -1, y: -1 },
+      { x: -1, y: 0 },
+      { x: -1, y: 1 },
+      { x: 1, y: -1 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+      { x: 0, y: 0 },
+    ],
+    [
+      { x: -1, y: -1 },
+      { x: 0, y: -1 },
+      { x: 1, y: -1 },
+      { x: -1, y: 1 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: 0, y: 0 },
+    ],
+    [
+      { x: -1, y: -1 },
+      { x: -1, y: 0 },
+      { x: -1, y: 1 },
+      { x: 1, y: -1 },
+      { x: 1, y: 0 },
+      { x: 1, y: 1 },
+      { x: 0, y: 0 },
+    ],
+    [
+      { x: -1, y: -1 },
+      { x: 0, y: -1 },
+      { x: 1, y: -1 },
+      { x: -1, y: 1 },
+      { x: 0, y: 1 },
+      { x: 1, y: 1 },
+      { x: 0, y: 0 },
+    ],
+  ],
+  10: [
+    [
+      { x: -1, y: -1 },
       { x: 0, y: 0 },
       { x: 1, y: 0 },
       { x: 0, y: 1 },
@@ -264,7 +302,7 @@ export default class GameScene extends Phaser.Scene {
 
   create() {
     this.lines = 0
-    this.level = 10
+    this.level = 1
     this.gameOver = false
     this.gfx = this.add.graphics()
     this.dropTimer = 0

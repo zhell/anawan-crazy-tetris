@@ -10,7 +10,7 @@ export default class Bag {
   next(level: number = 1): number {
     if (this.bag.length === 0) {
       const weights: number[] = []
-      const adjustedSize = Math.min(this.size, this.size + level - 4)
+      const adjustedSize = Math.min(this.size, this.size + level - 7)
 
       for (let id = 1; id <= adjustedSize; id++) {
         const weight = adjustedSize - id + 1
